@@ -1,0 +1,34 @@
+# Локальные выпуски и черновики содержат оригиналы фотографий.
+/Hiace.html
+/versions/
+/preview/
+/archive/
+/data/photos/
+/GUIDE-*.md
+*.zip
+*.tar.gz
+
+# Самостоятельные копии до начала истории Git (001–013).
+/src/00[1-9]/
+/src/01[0-3]/
+/docs/00[1-9]/
+/docs/01[0-3]/
+/docs/00[1-9].md
+/docs/01[0-3].md
+
+# В Git попадают только проектные роли Codex.
+/.codex/*
+!/.codex/agents/
+/.codex/agents/*
+!/.codex/agents/*.toml
+
+# Среда разработки и результаты локальных тестов.
+.DS_Store
+.env
+.env.*
+__pycache__/
+*.py[cod]
+node_modules/
+test-results/
+playwright-report/
+*.log

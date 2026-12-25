@@ -1,0 +1,52 @@
+/* Окружение остаётся доступным в разрезах, в салоне и при ходьбе. */
+body.white8{background:#fff}
+body.white8.interior:before{display:none}
+#walkKit8{display:flex;gap:inherit}
+#walkKit8 button[aria-pressed=true],#walkKit8 button[aria-expanded=true]{background:#19383b;color:#fff}
+#walkKit8 button:hover{box-shadow:0 2px 14px #1838384a}
+#walkKit8 .chev8{width:13px;height:13px}
+#walkShade8[aria-expanded=true] .chev8{transform:rotate(180deg)}
+#awningPanel8{left:var(--pad);top:calc(var(--edge) + 145px);max-height:calc(100dvh - var(--edge) - 160px)}
+#awningPanel8 .top7{margin-bottom:13px}
+#awningPanel8 output{font-variant-numeric:tabular-nums;font-weight:650}
+#awningPanel8 .chips7{margin:8px 0 15px}
+#awningPanel8 label{margin-top:14px}
+#awningPanel8 #toggleShade8{background:#19383b;color:#fff;width:100%;font-size:14px;min-height:39px}
+#awningPanel8 #viewShade8{background:transparent;color:#185451;gap:6px;min-height:32px;width:100%;margin-top:6px}
+#viewShade8 svg{width:16px;height:16px}
+body.explore:not(.blue6){--walkEdge:clamp(14px,2.25vw,36px);--walkTop:calc(var(--walkEdge) + 65px);--walkPopup:calc(var(--walkTop) + 52px)}
+body.explore:not(.blue6) #bar7{left:var(--walkEdge);top:var(--walkTop)}
+body.explore:not(.blue6) :is(#dusk7,#awningPanel8){top:var(--walkPopup);left:var(--walkEdge);max-height:calc(100dvh - var(--walkPopup) - 10px)}
+#message6{top:36%;pointer-events:none;z-index:4}
+@media(max-width:999px){
+ body.explore:not(.blue6){--walkEdge:12px;--walkTop:69px;--walkPopup:114px}
+}
+@media(max-width:680px){
+ body.explore:not(.blue6){--walkEdge:8px;--walkTop:61px;--walkPopup:145px}
+ body.explore #bar7{flex-wrap:wrap;width:calc(100vw - 96px)}
+ #walkKit8{flex-basis:100%}
+ #walkKit8 button{padding:0 10px}
+ #walkKit8 svg:not(.chev8){width:15px;height:15px}
+ body.beds7 #time7 span{display:none}
+ body.beds7 #bar7{gap:4px}
+ body.beds7 #time7{padding:0 9px}
+ #message6{top:33%;font-size:11px}
+}
+@media(max-width:420px){
+ body.beds7 #land7{width:40px;height:36px}
+ body.beds7 #land7 svg{display:block;left:10px;width:18px;height:18px}
+ body.beds7 #land7 select{position:absolute;inset:0;width:100%;opacity:0}
+ body.beds7 #land7:focus-within{outline:3px solid #d87b35}
+}
+@media(max-width:374px){
+ #walkKit8 button{padding:0 7px;font-size:11px}
+ #walkKit8 .chev8{display:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body.explore:not(.blue6){--walkTop:57px;--walkPopup:6px}
+ body.explore #bar7{width:auto;flex-wrap:nowrap}
+ #walkKit8{flex-basis:auto}
+ #awningPanel8{padding:11px 16px}
+ #awningPanel8 .top7,#awningPanel8 .chips7{margin-bottom:7px}
+ #message6{top:36%}
+}

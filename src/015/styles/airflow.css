@@ -1,0 +1,47 @@
+/* 011 · Компоновка меняется только внутри «Климата». */
+#tech9.drive10 :is(#beds11,#air9),#tech9.compare10 #beds11{display:none}
+#beds11{
+ position:absolute;bottom:calc(var(--gap9) + 60px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+ display:flex;gap:6px;pointer-events:auto;
+}
+#tech9 #beds11 button{
+ min-height:50px;border-radius:16px;text-align:left;justify-content:flex-start;line-height:1.18;
+ font-size:13px;font-weight:600;gap:10px;padding:5px 14px 5px 12px;
+ color:#e4f0fa;border:1px solid #96bed04d;background:#132638f5
+}
+#tech9 #beds11 svg{width:29px;height:29px;color:#a6c5dc;stroke-width:1.5}
+#tech9 #beds11 small{display:block;color:#a6bfd1;font-weight:450;font-size:12px;margin-top:3px}
+#tech9 #beds11 button[aria-pressed=true]{background:#183c46;border-color:#76dfccaa}
+#tech9 #beds11 button[aria-pressed=true] :is(svg,small){color:#8ce5d2}
+#tech9 #beds11 button:hover{border-color:#bde1f5}
+#beds11 [aria-pressed=false] .flat11,#beds11 [aria-pressed=true] .up11{display:none}
+#tech9 #air9:not([aria-pressed=true]){color:#92e5d4}
+#tech9:not(.drive10) #systems9 hr{margin:10px 0}
+#tech9:not(.drive10) #systems9 .layer9{min-height:43px}
+#tech9:not(.drive10) #systems9 .heat11{min-height:37px}
+#tech9:not(.drive10) #systems9 .heat11 svg{width:21px;height:21px}
+#tech9:not(.drive10) #systems9 .heat11:after{margin-left:auto}
+#tech9 #main9{gap:0}
+#tech9 #main9 span{white-space:pre}
+@media(max-width:850px),(max-height:530px){
+ #beds11{bottom:calc(120px + env(safe-area-inset-bottom))}
+ #tech9 #beds11 button{font-size:12px;gap:7px;min-height:46px;padding:4px 10px}
+ #tech9 #beds11 small{font-size:11px}
+ #tech9 #beds11 svg{width:24px;height:24px}
+ #tech9:not(.drive10) #systems9 .heat11{min-height:44px}
+}
+@media(max-width:615px){
+ #tech9:not(.drive10) .dock9 .ic9,#tech9:not(.drive10) .dock9 i,#main9 span,#cabin9 span{display:none}
+ #tech9:not(.drive10) .dock9 button{padding:0 7px;font-size:11.5px}
+}
+@media(max-width:370px){
+ #tech9:not(.drive10) .dock9 button{padding:0 5px;font-size:11px}
+ #tech9 #beds11 button{gap:5px;padding:5px 8px}
+}
+@media(max-height:530px) and (min-width:581px){
+ #beds11{bottom:calc(54px + env(safe-area-inset-bottom))}
+ #tech9 #beds11 button{min-height:36px;border-radius:14px;font-size:11px;gap:6px}
+ #tech9 #beds11 small{display:inline;margin-left:6px}
+ #tech9:not(.drive10) .dock9 button,#tech9 .sheet9 button{padding-inline:6px}
+ #tech9:not(.drive10) #main9 span,#tech9:not(.drive10) #cabin9 span{display:none}
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9e9e5">
+<title>Toyota Hiace · 015 • Автодом в 3D</title>
+<style>
+/* @include styles/base.css */
+
+
+/* @include styles/seats.css */
+
+/* @include styles/sleep.css */
+/* @include styles/sleep-people.css */
+/* @include styles/fullscreen.css */
+/* @include styles/camp.css */
+/* @include styles/awning.css */
+/* @include styles/tech.css */
+
+/* @include styles/drive.css */
+/* @include styles/airflow.css */
+/* @include styles/suspension.css */
+/* @include styles/chassis.css */
+/* @include styles/inspection.css */
+
+</style></head>
+<body>
+<canvas id="scene" aria-label="Интерактивная 3D-модель Toyota Hiace. Вращайте перетаскиванием или стрелками. Масштаб меняется колесом или клавишами плюс и минус."></canvas><div id="spots" hidden role="group" aria-label="Сесть в салоне"></div>
+<!-- @include markup/sleep-people.html -->
+<header>
+ <div><h1>Toyota Hiace <span class="version">015</span></h1><p class="meta"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>Автодом<b></b>Длинная база<b></b>4WD</p><p class="meta" id="seatTitle"></p></div>
+<!-- @include markup/header-actions.html -->
+</header>
+<!-- @include markup/tools.html -->
+<!-- @include markup/modes.html -->
+<!-- @include markup/sleep.html -->
+<!-- @include markup/seats.html -->
+<!-- @include markup/camp.html -->
+<!-- @include markup/fullscreen.html -->
+<!-- @include markup/walk-dialogs.html -->
+<!-- @include markup/measurements.html -->
+<section id="tech9" hidden aria-labelledby="techTitle9">
+ <div class="top9">
+  <button id="leave9" aria-label="Вернуться к модели" title="Назад к модели (Esc)"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Модель</span></button>
+  <div><small>Toyota Hiace · 015</small><h2 id="techTitle9">Внутреннее устройство</h2></div>
+<!-- @include markup/tech-tabs.html -->
+ </div>
+<!-- @include markup/tech-view.html -->
+ <div id="rail14">
+<!-- @include markup/inspection.html -->
+ <aside id="systems9" aria-label="Настройки климата">
+<!-- @include markup/climate.html -->
+<!-- @include markup/chassis.html -->
+<!-- @include markup/suspension.html -->
+<!-- @include markup/drive.html -->
+ </aside>
+ </div>
+<!-- @include markup/inspection-list.html -->
+</section>
+<!-- @include markup/climate-help.html -->
+<!-- @include markup/help.html -->
+<!-- @include markup/gallery.html -->
+<script>/*THREE*/</script>
+<script>/*GALLERY*/</script>
+<script>/*MODEL*//*POWERTRAIN*//*SUSPENSION*//*CHASSIS*//*CONTROLS*/
+
+</script>
+</body></html>

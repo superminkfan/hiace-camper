@@ -1,0 +1,55 @@
+ <div class="view9" id="view9">
+  <div id="marks9" role="group" aria-label="Узлы в модели"><svg id="leaders9" aria-hidden="true"></svg></div>
+  <div id="beds11" role="group" aria-label="Спальные места в режиме климата">
+   <button id="upper11" aria-pressed="false" aria-label="Верхние полки">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 23V10a11 7 0 0122 0v13M3 23h22" opacity=".6"/><path class="up11" d="m5 12 4-5 2 2-4 5Zm18 0-4-5-2 2 4 5Z"/><path class="flat11" d="M4 13h20v3H4ZM14 13v3M5 8v5m18-5v5"/></svg>
+    <span>Верхние полки<small>Сложены</small></span>
+   </button>
+   <button id="lower11" aria-pressed="false" aria-label="Нижняя кровать">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M2 23h24" opacity=".6"/><path class="up11" d="M3 20V9h3v7h4v4zm22 0V9h-3v7h-4v4zM10 12h8m-4 0v8"/><path class="flat11" d="M2 19v-5h24v5ZM5 19v3m18-3v3M3 14v-3h6l2 3"/></svg>
+    <span>Нижняя кровать<small>Сложена</small></span>
+   </button>
+  </div>
+  <div id="bar13" class="only13">
+   <button id="play13" class="ic9" aria-label="Пуск"></button>
+   <div id="slider13">
+    <div><label for="control13" id="caption13"></label><output id="value13" for="control13"></output></div>
+    <input id="control13" type="range">
+   </div>
+   <button id="hand13" class="brakeOnly13" aria-pressed="false" title="Стояночный тормоз"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M10 16V8h3a2.4 2.4 0 0 1 0 4.8h-3M3 5a12 12 0 0 0 0 14M21 5a12 12 0 0 1 0 14"/></svg>Ручник</button>
+   <button id="zero13" class="ic9" aria-label="Сброс" title="Сброс"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+  </div>
+  <div class="suspOnly" id="detail12" hidden></div>
+  <div id="bench12" class="suspOnly" role="group" aria-label="Испытание подвески">
+   <button id="play12" class="ic9" aria-label="Запуск"></button>
+   <select id="test12" aria-label="Режим испытания">
+    <option value="diagonal">Диагональ</option><option value="roll">Крен</option><option value="both">Все колёса</option>
+    <option value="front">Передняя ось</option><option value="rear">Задняя ось</option>
+    <option value="fl">Переднее левое</option><option value="fr">Переднее правое</option>
+    <option value="rl">Заднее левое</option><option value="rr">Заднее правое</option>
+    <option value="manual" hidden>Вручную</option>
+   </select>
+   <div id="travel12"><div><span>Отбой</span><output id="mm12"></output><span>Сжатие</span></div>
+    <input id="stroke12" aria-label="Ход в испытании, мм" type="range" min="-65" max="65" value="44">
+   </div>
+   <button id="reset12" class="ic9" aria-label="Вернуть все колёса в ноль" title="В нулевое положение"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+  </div>
+  <div id="dash10" class="driveOnly">
+   <div id="read10">
+    <strong><output id="km10">60</output> <small>км/ч</small></strong>
+    <strong id="gear10">D4</strong>
+    <strong><output id="rpm10"></output> <small>об/мин</small></strong>
+    <span id="event10"></span>
+    <button id="pause10" class="ic9" aria-label="Пауза"></button>
+   </div>
+   <input type="range" min="0" max="140" step="1" value="60" aria-label="Скорость, км/ч" id="speed10">
+   <div id="status10"><span id="scenario10"></span><span id="front10"></span><span id="rear10"></span></div>
+  </div>
+  <div class="sheet9" aria-label="Контуры">
+   <button id="quickHot9" style="--tone:var(--fire)">Печки</button><button id="quickCold9" style="--tone:var(--ice)">A/C</button><button id="quickEngine9" style="--tone:var(--water)">Мотор</button><button id="pause9" class="ic9"></button>
+  </div>
+  <div class="dock9" role="group" aria-label="Ракурсы">
+   <button id="main9">Общий<span> вид</span></button><button class="only13" id="first13">Рейка</button><button class="only13" id="second13">След</button><button id="fore12" class="suspOnly" aria-label="Передняя подвеска">Передняя</button><button id="aft12" class="suspOnly" aria-label="Задняя подвеска">Задняя</button><button id="air9">Обдув</button><button id="top9">Сверху</button><button id="under9">Снизу</button><button id="cabin9">Из салона</button>
+   <i></i><button class="ic9" id="out9" aria-label="Отдалить" title="Отдалить"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button><button class="ic9" id="in9" aria-label="Приблизить" title="Приблизить"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+  </div>
+ </div>

@@ -1,35 +1,36 @@
 # Карта кода Hiace
 
-Точки входа проверены для [src/014](src/014/). Для новой итерации подставьте её номер. Быстрый поиск по имени функции, например `rg -n 'function (positionFor|lie)\(' src/014/controls.js`.
+Пути приведены для [src/015](src/015/). При правке берите свою копию. Например, `rg -n 'function (positionFor|lie)\(' src/015/controls/sleep.js`.
 
-## Сборка и сцена
+## Сборка
 
-- [build.py](build.py) подставляет код в [index.html](src/014/index.html). Здесь же находятся стили, разметка и идентификаторы элементов. Порядок выполнения важен. После Three.js и галереи один скрипт объединяет `model.js → powertrain.js → suspension.js → chassis.js → controls.js`. Имена в общей области видимости.
-- [gallery.js](src/014/gallery.js) получает массив из [каталога](data/photos.json). Номер фото начинается с 1, аргумент `choose(i)` с 0. Ключ `--public` подставляет карточки без доступа к файлам WebP. Этот вариант доступен только для отдельного черновика.
-- [model.js](src/014/model.js) создаёт `scene`, `camera`, `renderer`, кузов `van`, интерьер `inside` и группы `day`, `night`, `bunk`. Мировые единицы — метры. +Z вперёд по ходу движения, +X влево, +Y вверх. У фигур `makeSleeper` локальные размеры в сантиметрах.
-- [controls.js](src/014/controls.js) связывает ввод, состояние и камеру. Ищите `views`, `alternates`, `preset` и `refresh`. Вызов `drawAgain` назначает кадр, `step` приближает `state` к `goal`, `stage` обновляет сцену. В конце файла разбирается начальный `location.hash`.
+- [index.html](src/015/index.html) задаёт порядок [стилей](src/015/styles/) и [разметки](src/015/markup/). Здесь остаются три подписи версии, которые меняет `--action start`.
+- [controls.js](src/015/controls.js) задаёт порядок [логики](src/015/controls/) и границы замыкания `climate9`. Файлы [tech/](src/015/controls/tech/) используют локальные переменные этого замыкания.
+- [build.py](build.py) заменяет строку `/* @include controls/sleep.js */`, `/* @include styles/sleep.css */` или `<!-- @include markup/sleep.html -->` содержимым файла. Добавляйте вставку один раз в нужный входной файл. Вложенных вставок нет.
+- После Three.js и [галереи](src/015/gallery.js) в одном скрипте идут `model.js → powertrain.js → suspension.js → chassis.js → controls.js`. Сохраняйте порядок и общую область видимости. В [каталоге фото](data/photos.json) номера с 1, в `choose(i)` индексы с 0.
+- [model.js](src/015/model.js) создаёт сцену, камеру, кузов `van` и интерьер `inside`. Единицы — метры, +Z вперёд, +X влево, +Y вверх. У фигур `makeSleeper` локальные размеры в сантиметрах.
 
-## Где искать изменение
+## Поиск по задаче
 
-В таблице имена без файла относятся к `controls.js`. Последний столбец указывает на сценарий в [tests](tests/), который изначально проверял эту функцию.
+В столбце JS имена без расширения относятся к `controls/*.js`, в столбце интерфейса — к `markup/*.html` или `styles/*.css`. Номер теста указывает на исходный сценарий `tests/NNN.cjs`. У старых сценариев могут отличаться селекторы.
 
-| Задача | Имена для поиска | Сценарий |
-| --- | --- | --- |
-| Кухня и шторки | `model.js` — `setLeaf`, `placeCurtains` | `view.cjs` и `verify.cjs` |
-| Сиденья | `places`, `sit`, `drawPins` | 003 |
-| Сон и зазоры | `beds`, `positionFor`, `lie`, `bedSection`, в модели `bunk`, `folded` | 004 |
-| Фигуры, рост | `openFit`, `arrangePeople`, `updateFit`, в модели `makeSleeper` | 005 |
-| Прогулка, чертежи | `special6`, `tickWalk`, `drawWalk`, `sheetSpec`, `tapSheet`, `drawSheet` | 006 |
-| Свет, стоянка | `applyWeather7`, `syncCamp7`, `boundaries7`, `drawPlot7` | 007 |
-| Фон, маркиза, полки | `landscape7`, `changeShade8`, `foldLoft8`, в модели `unfold` | 008 |
-| Климат, обдув | `climate9`, `scene9`, `tubes`, `windField`, `rearHeating` | 009, 011 |
-| Двигатель | [powertrain.js](src/014/powertrain.js) — `powertrain10`, `calcDrive10`, `dieselCut` | 010 |
-| Подвеска | [suspension.js](src/014/suspension.js) — `suspension12`, `solveFront`, `rearPose` | 012 |
-| Руль и тормоза | [chassis.js](src/014/chassis.js) — `chassis13`, `steering`, `brakes`, `frontBrake`, `rearBrake` | 013 |
-| Карточка осмотра | В HTML `card14`, `index14`. В `climate9` ищите `toggleSection`, `inspection`, `order`, `focusMechanism` | 014 |
+| Задача | JS | Интерфейс | Тест |
+| --- | --- | --- | --- |
+| Запуск, прямые ссылки, режимы | `startup`, `modes` | `modes`, `base`, `header-actions` | 015 |
+| Камера, ввод, зеркала | `camera`, `input`, `mirrors` | `tools` | 015 |
+| Кухня и шторки | `model.js` — `setLeaf`, `placeCurtains` | `tools`, `modes` | 015 |
+| Места | `views-seats` | `seats` | 003 |
+| Сон и зазоры | `sleep`, `modes` | `sleep` | 004 |
+| Рост, сравнение постелей | `sleep-people`, `sleep-comparison` | `sleep-people` | 005 |
+| Прогулка, полки | `fullscreen`, `walk-places`, `walk-actions`, `walk-movement`, `walk-input` | `fullscreen`, `walk-dialogs` | 006, 008 |
+| Чертежи, замеры | `drawings`, `measurements` | `fullscreen`, `measurements` | 006 |
+| Свет, фон, стоянка | `lighting`, `weather`, `terrain`, `landscape`, `camp-gear`, `camp-plan`, `awning` | `camp`, `awning` | 007, 008 |
+| Климат, обдув | `tech/heat-exchangers`, `tech/climate`, `tech/pipes`, `tech/airflow` | `climate`, `climate-help`, `airflow` | 009, 011 |
+| Двигатель | `powertrain.js`, `engine-mount`, `tech/drive` | `drive` | 010 |
+| Подвеска, руль, тормоза | `suspension.js`, `chassis.js` | `suspension`, `chassis` | 012, 013 |
+| Карточка и оглавление | `tech/inspection`, `tech/sections` | `inspection`, `inspection-list`, `tech-tabs` | 014 |
+| Техническая сцена | `tech/scene`, `tech/shell`, `tech/layers`, `tech/refresh`, `tech/camera`, `tech/render`, `tech/input` | `tech`, `tech-view` | 014 |
 
 ## Проверки
 
-`node tests/014.cjs preview/Hiace-014-public.html` проверяет в автономном браузере только техническую сцену. Нужен Playwright для Node.js и Chrome на macOS или Chromium на других системах. Для снимков добавьте путь к отдельной временной папке последним аргументом. Подробности есть в [заметке 014](docs/014.md).
-
-Старые сценарии могут ожидать прежнюю разметку. Сверяйте селекторы и проверяйте затронутый режим отдельно. `--action check` сравнивает байты полного выпуска с повторной сборкой.
+[Команды для 015](docs/015.md#проверки). Сравнение сборок выполняет Python. Для браузерных тестов нужны Playwright для Node.js и Chrome на macOS или Chromium на других системах. `--action check` проверяет побайтовое совпадение полного выпуска с повторной сборкой.

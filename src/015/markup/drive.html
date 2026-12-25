@@ -1,0 +1,23 @@
+  <div id="drivePanel10" class="driveOnly">
+   <hr>
+   <label class="caption9" for="mode10">Движение</label>
+   <select id="mode10">
+    <option value="cruise">Ровный ход</option><option value="pull">Разгон</option>
+    <option value="climb">Подъём</option><option value="brake">Торможение двигателем</option>
+    <option value="slip">Пробуксовка слева спереди</option>
+   </select>
+   <div id="load10"></div>
+   <hr>
+   <div id="branch10" class="row9" hidden><button id="toFront10">К передним</button><button id="toRear10">К задним</button></div>
+   <select id="cylinder10" aria-label="Цилиндр" hidden><option value="0">Цилиндр 1</option><option value="1">Цилиндр 2</option><option value="2">Цилиндр 3</option><option value="3">Цилиндр 4</option></select>
+   <div id="cycle10"></div>
+   <hr>
+   <label class="row9" for="tempo10">Темп показа <output id="rate10"></output></label>
+   <input id="tempo10" type="range" min="0.1" max="1" step="0.1" value="0.6">
+   <label class="row9" for="alpha10">Прозрачность кузова <output id="opacity10"></output></label>
+   <input type="range" min="35" max="100" step="5" value="85" id="alpha10">
+   <div class="pair9"><label class="check9"><input type="checkbox" id="labels10" checked>Подписи</label><label class="check9"><input type="checkbox" id="flux10" checked>Момент</label></div>
+   <details><summary>Как читать схему</summary><p>Скорость задаёте вы. Выберите условия, чтобы сравнить работу автомата при тех же км/ч. На нуле мотор работает на холостом ходу. При торможении стрелки показывают обратный поток энергии.</p>
+   <p>Показ замедлен. Изменение темпа не меняет об/мин. Передаточные числа A340F, главная пара 4,100, радиус 0,346 м, нагрузка и блокировка приняты по аналогам. Доли момента на выходах раздатки условны при равном сцеплении. Прочерк означает отсутствие тяги или неизвестную долю.</p>
+   <p>Положение валов и внутренние механизмы показаны схематично. Передний кардан предположительно слева. Размеры и опоры заднего требуют проверки.</p></details>
+  </div>

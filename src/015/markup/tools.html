@@ -1,0 +1,16 @@
+<section id="curtainPanel" hidden aria-label="Регулировка шторок">
+ <div class="row" style="border:0;padding:0"><h2>Шторки</h2><button id="closePanel" aria-label="Закрыть настройки">✕</button></div>
+ <label for="sides">Боковые окна<output id="sidesOut" for="sides"></output></label><input type="range" min="0" max="100" value="0" id="sides">
+ <label for="cab">За кабиной<output id="cabOut" for="cab"></output></label><input type="range" min="0" max="100" value="0" id="cab">
+ <label for="rear">Задняя дверь<output id="rearOut" for="rear"></output></label><input type="range" min="0" max="100" value="0" id="rear">
+</section>
+<div id="loading" role="status">Загружаю модель…</div>
+<div id="failed" hidden>Не удалось запустить 3D. Откройте файл в браузере с включённым WebGL. Фотографии доступны по кнопке вверху.</div>
+<aside class="tools" aria-label="Управление камерой">
+<button id="spin" aria-pressed="false" title="Автовращение" aria-label="Автовращение"><svg viewBox="0 0 24 24"><path d="M21 12a9 4.5 0 1 1-3.5-3.56M14 5l4 3-4 2.5"/><path d="M12 12v8"/></svg></button>
+<hr><button id="plus" title="Приблизить" aria-label="Приблизить"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+<button id="minus" title="Отдалить" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+<button id="home" title="Исходный ракурс" aria-label="Исходный ракурс"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 5v5h5"/></svg></button>
+<hr><button id="full" title="На весь экран" aria-label="На весь экран"><svg viewBox="0 0 24 24"><path d="M4 10V4h6M20 10V4h-6M4 14v6h6M20 14v6h-6"/></svg></button>
+<button id="clearView" aria-pressed="false" title="Скрыть панели" aria-label="Скрыть панели"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
+</aside>

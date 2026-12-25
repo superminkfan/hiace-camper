@@ -1,0 +1,43 @@
+<div id="bar7" hidden>
+ <div id="land7" class="pill7"><svg viewBox="0 0 24 24"><path d="M2 19 10 5l5 8 3-5 5 11H2Zm5-9 3 2 3-2"/></svg><select id="place7" aria-label="Окружение" title="Выбрать фон"><option>Берег моря</option><option>Лесная поляна</option><option>У реки</option><option>В горах</option><option>Город</option><option>Кемпинг</option><option>Зимний лес</option><option>Белый фон</option><option hidden disabled selected>Фон</option></select></div>
+ <button id="time7" class="pill7" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.5 1.5m11.14 11.14 1.5 1.5m0-14.14-1.5 1.5M6.43 17.57l-1.5 1.5"/></svg><span>Свет</span><b id="clock7">17:00</b></button>
+ <button id="plan7" class="pill7"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h6V3m6 18v-8h6"/></svg>План<span id="space7"></span></button>
+ <div id="walkKit8" hidden>
+  <button id="walkShade8" class="pill7" aria-expanded="false" aria-controls="awningPanel8"><svg viewBox="0 0 24 24"><path d="M3 20V4h10l8 6H3m17 0v10m-3 0h5M7 4l4 6"/></svg>Маркиза<svg class="chev8" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
+  <button id="fold8" class="pill7"><svg viewBox="0 0 24 24"><path d="M3 5v15M21 5v15M3 10h18v4H3m2-4V7h5l1 3"/></svg><span id="foldLabel8">Разложить полку</span></button>
+ </div>
+</div>
+<aside id="awningPanel8" class="card7" aria-label="Маркиза" hidden>
+ <div class="top7"><strong>Маркиза</strong><button id="closeShade8" aria-label="Закрыть настройки маркизы">✕</button></div>
+ <button id="toggleShade8">Развернуть маркизу</button>
+ <label for="reach8">Вылет <output id="distance8" for="reach8">2,50 м</output></label>
+ <input id="reach8" type="range" min="1.2" max="2.5" step=".05" value="2.5">
+ <div class="chips7" role="group" aria-label="Опоры маркизы"><button id="body8">На кузов</button><button id="ground8">На землю</button></div>
+ <button id="viewShade8"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Посмотреть снаружи</button>
+</aside>
+<aside id="dusk7" class="card7" hidden>
+ <div class="top7"><strong>Свет</strong><output id="hour7"></output><button id="close7" aria-label="Закрыть панель света">✕</button></div>
+ <input id="hourSlider7" type="range" min="0" max="1435" step="5" value="1020" aria-label="Время суток">
+ <div class="chips7" id="daypart7"><button data-hour="6.5">Утро</button><button data-hour="13">День</button><button data-hour="18.25">Закат</button><button data-hour="22">Ночь</button></div>
+ <div class="switches7">
+  <button id="salon7">Салон</button><button id="kitchen7">Кухня</button>
+  <button id="bed7">Ночник</button><button id="awning7">Маркиза</button>
+  <button id="tail7">Задняя дверь</button><button id="master7">Погасить всё</button>
+ </div>
+ <label>Яркость <output id="powerOut7"></output></label><input id="power7" type="range" min="0" max="100" value="75" aria-label="Яркость ламп">
+ <label>Тёплый <output id="kelvinOut7"></output> Холодный</label><input type="range" id="kelvin7" min="2400" max="6500" step="100" value="3100" aria-label="Оттенок ламп">
+ <div class="chips7"><button id="privacy7">Вид с улицы</button><button id="curtain7">Задвинуть шторки</button></div>
+ <small id="note7">Закройте двери и сравните вид через окна. Прозрачность стёкол и ткани условна.</small>
+ <button id="studio7">Вернуть студийный фон и свет</button>
+</aside>
+<section id="plot7" hidden>
+ <canvas id="marks7"></canvas>
+ <div id="edit7" class="card7">
+  <div class="top7"><strong>План стоянки</strong><button id="finish7">Готово</button></div>
+  <div id="dim7"></div><small>Габариты по крайним точкам без запаса</small>
+  <div class="chips7" id="doors7"><button id="roof7">Маркиза</button><button id="hatch7">Багажник</button><button id="slide7">Вход</button></div>
+  <div id="selectRow7"><select id="object7" aria-label="Предмет"></select><button id="visible7"></button></div>
+  <div class="chips7" id="rotateRow7"><button id="ccw7">↶ 15°</button><output id="angle7"></output><button id="cw7">15° ↷</button><button id="reset7">Сброс</button></div>
+  <small id="warning7"></small>
+ </div>
+</section>

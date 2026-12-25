@@ -1,0 +1,36 @@
+<section id="special" hidden>
+ <div class="rail6"><button id="leave6"><svg viewBox="0 0 24 24"><path d="M19 12H4m7-7-7 7 7 7"/></svg>Модель</button><b id="mode6"></b></div>
+ <div id="walker" hidden>
+  <div class="rail6 right6"><button id="walkMap">Перейти</button><button id="things">Предметы</button><button id="babyBtn">Автолюлька</button></div>
+  <canvas id="map6" width="228" height="316" aria-label="Ваше положение на плане"></canvas>
+  <div id="sight6"></div><button id="use6" hidden></button>
+  <div id="joy6" aria-label="Потяните джойстик для движения"><span></span></div>
+  <div id="walkBar" class="rail6"><button id="rise6" hidden>Встать</button><button id="duck6">Присесть</button><button id="chair6">Сесть</button><button id="loft6">На полку ↑</button><button id="lie6">Лечь внизу</button><button id="turn6">Разворот</button></div>
+  <p id="walkHint">WASD или джойстик · Потяните для обзора · Нажмите на предмет или E</p>
+  <output id="message6" hidden></output>
+ </div>
+ <div id="drafter" hidden>
+  <canvas id="lines6"></canvas>
+  <div class="rail6 right6"><button id="openCal">Замеры</button><button id="save6">Скачать PNG ↓</button></div>
+  <div id="projections" class="rail6"><button data-side="top">Сверху</button><button data-side="side">Сбоку</button><button data-side="front">Спереди</button><button data-side="rear">Сзади</button></div>
+  <aside id="sheet6">
+   <div class="dhead"><h2>Чертёж</h2><button id="collapse6" aria-label="Свернуть или развернуть настройки">−</button></div>
+   <div id="sheetBody">
+    <select id="layout6" aria-label="Расстановка"><option value="day">Дневной салон</option><option value="up">Верхняя полка</option><option value="low">Нижняя постель</option><option value="both">Оба яруса</option><option value="child">Примерка автолюльки</option></select>
+    <div class="switch6"><button id="skin6">Кузов</button><button id="glass6">Прозрачный</button><button id="slice6">Разрез</button></div>
+    <label id="cutLabel">Срез <output id="cut6out"></output><input id="cut6" type="range" min="0" max="1000" value="640"></label>
+    <label class="dim6"><input id="auto6" type="checkbox" checked> Размерные линии</label>
+    <small id="babyDraft" hidden>Только примерка. Допуск места № 7 и крепления не подтверждены.</small><div id="spec6"></div>
+    <div id="legend6"><i></i> Замер <i></i> По фото <i></i> Допущение</div>
+    <div id="area6"></div>
+    <small>Площадь и объём над свободным полом жилой части. Оценка по контурам мебели.</small>
+   </div>
+  </aside>
+  <div class="rail6" id="rulerBar">
+   <button id="flat6" title="Любые две точки в плоскости листа">На листе</button><button id="real6" title="Две точки на видимых поверхностях">В 3D</button>
+   <button id="undo6" title="Удалить последний отрезок">Отменить</button><button id="wipe6">Очистить</button>
+  </div>
+  <div id="tools6" class="rail6"><button id="grow6" aria-label="Увеличить">+</button><button id="shrink6" aria-label="Уменьшить">−</button><button id="fit6" aria-label="Вписать">⊡</button></div>
+  <output id="rulerTip" aria-live="polite"></output>
+ </div>
+</section>

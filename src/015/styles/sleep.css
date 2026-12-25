@@ -1,0 +1,140 @@
+/* Ночлег. На плашке одновременно видны оба разложенных яруса. */
+#bedsOnModel{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#bedsOnModel button{background:#234e50f5;min-height:0}
+#bedsOnModel button.low{background:#855328f7}
+#bedsOnModel button:hover,#bedsOnModel button:focus-visible{background:#bb5725}
+#clearance{position:absolute;left:var(--pad);top:calc(var(--edge) + env(safe-area-inset-top) + 99px);color:var(--ink);background:#fffffff4;border:1px solid #fff;box-shadow:0 6px 26px #15232412;backdrop-filter:blur(16px);border-radius:18px;display:grid;gap:11px;padding:14px 16px;text-align:left;justify-content:stretch;min-width:184px}
+#clearance:hover{background:#fff;box-shadow:0 3px 20px #15232430}
+#clearance .top{font-size:12px;line-height:1.15;font-weight:550;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#clearance svg{width:16px;height:16px}
+#heightNumbers{display:flex;gap:14px;align-items:center}
+#heightNumbers span{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#516b6a}
+#heightNumbers span+span{border-left:1px solid #233d381f;padding-left:13px;color:#7a5735}
+#heightNumbers strong{font-size:20px;letter-spacing:-.03em;color:#1b413e;font-weight:620;font-variant-numeric:tabular-nums}
+#heightNumbers .floorGap strong{color:#855328}
+#gapNote{font-size:11px;color:#576767}
+#sleepSet #lieDown,#restSet #pickBerth{background:#234d50;color:#fff}
+#sleepSet #lieDown:hover,#restSet #pickBerth:hover{background:#336469}
+#restSet {position:static}
+#restSet button{padding:0 12px}
+#restSet .step{padding:0;width:34px}
+#restSet #pickBerth{gap:7px;min-width:159px}
+#restSet #pickBerth svg{width:15px}
+#restSet #lieN{color:#ffd2a1}
+#restSet #lookUp{min-width:90px}
+#restHint,.resting .hint>span:not(#restHint),body.clean #clearance{display:none!important}
+.resting .hint #restHint{display:inline!important}
+#sleepPlan{width:min(466px,95vw);max-height:93dvh;padding:21px 23px 20px;overflow:auto;overscroll-behavior:contain}
+#sleepPlan .dhead{margin-bottom:4px}#sleepPlan .dhead h2{font-size:22px}
+#sleepPlan .dhead button{min-width:34px;width:34px;min-height:34px;height:34px;padding:0}
+#sleepPlan p{font-size:12px;line-height:1.42;color:#5a6c6d}
+#bedGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+#bedGrid button{border:1px solid #233a3b25;border-radius:14px;padding:9px 10px;justify-content:flex-start;gap:9px;min-height:48px;font-size:12px;font-weight:540}
+#bedGrid button b{display:grid;place-items:center;min-width:25px;height:25px;background:#dce7e4;color:#204849;border-radius:50%;font-weight:600}
+#bedGrid button.low b{background:#f4e3d0;color:#754619}
+#bedGrid button[aria-pressed=true]{background:#24494b;border-color:#24494b}
+#bedGrid button.low[aria-pressed=true]{background:#80552d;border-color:#80552d}
+#sleepPlan .planRow{display:flex;gap:4px;justify-content:space-between;align-items:center}
+#sleepPlan .planRow button{font-size:12px;font-weight:550;min-height:32px;border-radius:18px;padding:0 11px;background:#e6ebe7}
+#sleepPlan .planRow button:hover{background:#dce5df}
+#sleepPlan .planRow #expandBoth{background:#d8e6e1;color:#1a4742}
+#sleepPlan #slice{display:block;width:100%;height:auto;stroke:none;aspect-ratio:390/176;margin:12px 0 8px;background:#ecefea;border-radius:16px}
+#sleepPlan .slider{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:520;margin-top:8px;gap:6px}
+#sleepPlan .slider output{font-variant-numeric:tabular-nums;font-weight:650;flex:none}
+#sleepPlan input{margin-top:0}
+#sleepPlan .note{font-size:11.5px;line-height:1.35;margin-top:8px}
+#sleepPlan .done{gap:8px;display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+#sleepPlan .done button{border-radius:20px;padding:0 14px;min-height:37px;font-size:13px}
+#sleepPlan #downHere{background:#1d3d3f;color:white;font-weight:550}
+@media(min-width:671px) and (max-width:930px){
+ #clearance{top:calc(var(--edge) + 80px);padding:11px;gap:7px;min-width:0}
+ #heightNumbers strong{font-size:16px}
+ #heightNumbers{gap:9px}
+}
+@media(max-width:670px),(max-height:560px){
+ #clearance{top:calc(var(--edge) + env(safe-area-inset-top) + 56px);padding:9px 12px;gap:6px;min-width:0;border-radius:14px}
+ #heightNumbers{gap:9px}#heightNumbers span{font-size:11px;gap:3px}
+ #heightNumbers strong{font-size:15px}
+ #heightNumbers span+span{padding-left:9px}
+ #clearance .top{font-size:11px;gap:6px}
+ #clearance svg{width:13px;height:13px}#gapNote{display:none}
+ #sleepSet,#restSet{gap:1px}
+ #sleepSet button,#restSet button{padding:0 8px;font-size:11.5px}
+ #sleepSet .divider,#restSet .divider,#restSet #pickBerth svg,#sleepSet button svg,#restSet #lookUp svg{display:none}
+ #restSet #pickBerth{min-width:0;gap:4px}
+ #restSet #lookUp{min-width:48px}
+ #restSet .step{width:24px;padding:0}
+ #restSet .step svg{display:block}
+ #restSet #swapEnds{min-width:32px}
+ #restSet #swapEnds span{display:none}
+ #restSet #swapEnds svg{display:block;width:18px}
+ .resting .hint:after{display:none}
+ .resting #restHint{font-size:10px}
+ #sleepPlan{padding:13px 15px}
+ #sleepPlan .dhead h2{font-size:18px}
+ #sleepPlan .slider{font-size:12px}
+ #bedGrid button{font-size:11.5px;padding:6px;gap:6px;min-height:41px}
+}
+@media(max-width:378px){
+ #sleepSet button,#restSet button{padding:0 5px;font-size:10.8px}
+ #sleepSet .suffix{display:none}
+ #restSet #lieN{display:none}
+ #sleepPlan #bedGrid button{gap:4px;font-size:11px}
+ #sleepPlan .planRow button{font-size:11px;padding:0 8px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #clearance{top:calc(var(--edge) + 44px);gap:4px;padding:7px 10px}
+ #heightNumbers span{font-size:10px;display:block}
+ #heightNumbers strong{font-size:12px;margin-left:4px}
+ #heightNumbers{flex-direction:column;gap:4px;align-items:flex-start}
+ #heightNumbers span+span{border:0;padding:0}
+ #clearance .top{font-size:10px}
+ #sleepPlan{width:min(700px,95vw)}
+ #sleepPlan .split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ #bedGrid button{font-size:11px}
+ #sleepPlan .note{font-size:10.5px}
+ #sleepPlan .slider{margin:4px 0}
+}
+
+#sleepSet #loft{gap:.27em}
+#heightNumbers .currentGap{font-weight:650}
+#heightNumbers span.currentGap strong{text-decoration:underline;text-decoration-color:#c79057;text-underline-offset:4px;text-decoration-thickness:2px}
+#heightNumbers span.floorGap{color:#7a5735}
+#zenith{position:absolute;z-index:1;top:50%;left:50%;pointer-events:none;transform:translate(-50%,-50%);width:15px;height:15px;border:1.5px solid white;box-shadow:0 1px 5px #0f231e66;border-radius:50%;display:grid;place-items:center}
+#zenith::before{content:"";width:3px;height:3px;border-radius:50%;background:white}
+#overPoint{position:absolute;white-space:nowrap;top:27px;font-size:13px;font-weight:550;letter-spacing:-.01em;line-height:1.3;border-radius:13px;padding:7px 12px;color:#fff;background:#132625c9;backdrop-filter:blur(8px)}
+body.clean #zenith{display:none}
+@media(min-width:671px) and (max-width:980px){
+ #clearance{top:calc(var(--edge) + 71px)}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #overPoint{top:-30px;padding:5px 10px;font-size:11px}
+}
+#sleepPlan #bedGrid button{white-space:normal;line-height:1.13}
+#sleepPlan .done{position:sticky;bottom:-1px;background:#fafbf8;padding:5px 0;box-shadow:0 10px 0 8px #fafbf8}
+#sleepPlan .planRow button{white-space:normal;line-height:1.2}
+#sleepPlan .note{color:#4b6061}
+@media(max-width:350px){
+ #sleepPlan #bedGrid button{font-size:10.5px;gap:4px;padding:4px}
+ #sleepPlan #bedGrid button b{min-width:20px;height:20px}
+ #sleepPlan .dhead h2{font-size:16px}
+ #sleepPlan #tiersReady{font-size:11px!important;text-align:right}
+ #sleepPlan .planRow #expandBoth{font-size:10px}
+ #sleepPlan .done button{padding:0 10px}
+}
+@media(max-width:670px) and (max-height:640px) and (orientation:portrait){
+ #clearance{top:calc(var(--edge) + env(safe-area-inset-top) + 52px);padding:6px 9px;gap:3px}
+ #heightNumbers span{display:inline;font-size:10px}#heightNumbers strong{font-size:12px;margin-left:4px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #sleepPlan .done{position:static;background:none;box-shadow:none}
+ #sleepPlan #bedGrid button{font-size:11px;padding:5px;gap:4px}
+ #sleepPlan #bedGrid button b{min-width:20px;height:20px}
+ #sleepPlan #tiersReady{font-size:11px!important;text-align:right}
+ #sleepPlan .planRow button{font-size:11px}
+}
+@media(max-height:560px) and (max-width:620px) and (orientation:landscape){
+ #sleepPlan .split{grid-template-columns:1fr}
+ #sleepPlan .done{position:sticky;background:#fafbf8;box-shadow:0 10px 0 8px #fafbf8}
+ #sleepPlan{width:min(380px,95vw)}
+}

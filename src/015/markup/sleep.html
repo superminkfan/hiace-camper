@@ -1,0 +1,27 @@
+<dialog id="sleepPlan" aria-labelledby="bedHeading">
+ <div class="dhead"><h2 id="bedHeading">Сколько места над головой</h2><button class="round soft" data-close aria-label="Закрыть расчёт">✕</button></div>
+ <p>Оценка по 3D-модели для положения на спине. Стороны указаны по ходу движения.</p>
+ <div class="split">
+  <div>
+   <div id="bedGrid" role="group" aria-label="Спальные места">
+    <button id="bed1"><b>1</b>Верхнее левое</button>
+    <button id="bed2"><b>2</b>Верхнее правое</button>
+    <button id="bed3" class="low"><b>3</b>Нижнее левое</button>
+    <button id="bed4" class="low"><b>4</b>Нижнее правое</button>
+   </div>
+   <div class="planRow"><button id="flipHead">Голова у кухни ⇄</button><button id="expandBoth">Разложить оба яруса</button><span id="tiersReady" style="font-size:12px;color:#486860">Оба яруса</span></div>
+   <svg id="slice" viewBox="0 0 390 176" role="img" aria-label="Профиль спальных мест с указанием высоты"></svg>
+   <p id="measurement" aria-live="polite"></p>
+  </div>
+  <div>
+   <label class="slider" for="pillow">Подушка под нагрузкой<output id="pillowValue"></output></label>
+   <input id="pillow" type="range" min="0" max="18" value="8" step="1">
+   <label class="slider" for="headSize">От затылка до кончика носа<output id="faceValue"></output></label>
+   <input id="headSize" type="range" min="14" max="28" value="20" step="1">
+   <label class="slider" for="across">Положение головы<output id="acrossValue"></output></label>
+   <input id="across" type="range" min="-26" max="20" value="0" step="1">
+   <p class="note">Зазор над лицом равен высоте от постели до ближайшей преграды за вычетом подушки и высоты головы. Размеры кузова и мебели оценены по фото. Прогиб полок и матраса не учтён.</p>
+   <div class="done"><button id="resetRest">Сбросить</button><button id="downHere">Лечь здесь</button></div>
+  </div>
+ </div>
+</dialog>

@@ -1,0 +1,95 @@
+#spots{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.spot{position:absolute;top:0;left:0;pointer-events:auto;background:#18383df0;color:white;border:2px solid #fff;box-shadow:0 2px 6px #0005,0 0 0 5px #14363726;border-radius:100%;width:32px;height:32px;min-height:0;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+.spot:hover,.spot:focus-visible{background:#b35721;z-index:2}
+.spot:hover:after,.spot:focus-visible:after{content:attr(aria-label);position:absolute;bottom:calc(100% + 10px);background:#193437;color:white;border-radius:12px;padding:8px 11px;font-size:12px}
+#seatSet button{padding:0 11px}#seatSet .step{width:37px;padding:0}
+#seatSet #chooseSeat{background:#1d3335;color:white;gap:8px;min-width:169px;justify-content:space-between}
+#seatSet #chooseSeat:hover{background:#315053}
+#seatN{color:#f4c38e;font-size:12px;font-variant-numeric:tabular-nums}
+#seatSet #reverse{padding-right:14px}
+#seatSet svg{width:18px;height:18px}
+#chooseSeat svg{width:14px}
+.seated .meta{display:none}
+#seatTitle{display:none}
+.seated #seatTitle{display:flex}
+#chairMap{width:min(386px,96vw);padding:21px 24px 24px;overflow:auto;max-height:92dvh}
+#chairMap .dhead{margin:0 0 13px}#chairMap .dhead button{min-height:34px;width:34px;border-radius:20px}
+#chairMap h2{font-size:21px}
+#plan{display:grid;grid-template-columns:repeat(6,1fr);background:#e8ebe7;border:1px solid #c8d1cc;border-radius:54px 54px 27px 27px;padding:13px 15px 20px;gap:8px 7px}
+#plan .legend{font-size:12px;font-weight:540;grid-column:span 6;text-align:center;color:#506262;padding:6px 0 0}
+#plan button{display:flex;flex-direction:column;grid-column:span 2;background:#fff;border-radius:14px;border:1px solid #d5dad6;padding:8px 0;gap:5px;font-size:12px;min-height:52px;font-weight:520}
+#plan .pilot{grid-column:span 3}
+#plan button:hover{border-color:#567a77;background:#f8faf8}
+#plan button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:transparent}
+#plan button[aria-pressed=true] b{color:#f4c38e}
+#plan button b{font-size:15px;line-height:1;font-variant-numeric:tabular-nums}
+#plan .aft{grid-column:3/5}
+#plan #dashOverview{grid-column:1/7;min-height:38px;flex-direction:row;border-radius:40px 40px 10px 10px;font-size:13px}
+#plan .dinette{grid-column:3/7;background:#d6c3a9;font-size:11px;text-align:center;color:#61492e;padding:5px;border-radius:9px;margin:1px 9px;border:1px solid #baa58e}
+#plan .aisle{font-size:11px;grid-column:1/3;align-self:center;text-align:center;color:#506262}
+#seatHint,#loungeHint,.seated .hint>span:not(#seatHint),.cutaway .hint>span:not(#loungeHint){display:none}
+.seated #seatHint,.cutaway #loungeHint{display:inline}
+.seated .hint{color:#fff;text-shadow:0 1px 4px #000}
+@media(min-width:671px) and (max-width:780px){.modes button{padding:0 9px;gap:6px;font-size:12px}}
+@media(max-width:670px){
+ .modes{max-width:480px}
+ .spot{width:25px;height:25px;font-size:11px}
+ #seatSet #chooseSeat{min-width:139px;gap:3px}
+ #seatSet .step{width:32px}
+ #seatSet button,#seatSet #reverse{padding:0 7px}
+ #seatSet .divider{display:none}
+ #seatSet{gap:2px}
+ #seatN{font-size:10px}
+ .seated .tools{right:9px;top:46%;bottom:auto;transform:translateY(-50%);flex-direction:column;padding:2px}
+ .seated .tools button{min-height:35px;width:35px}
+ .seated .tools hr{display:none}
+ .seated #seatSet{position:static}
+ .seated footer{gap:8px;bottom:calc(12px + env(safe-area-inset-bottom))}
+ .seated .modes button{height:48px}
+}
+@media(max-width:370px){
+ #seatSet .step{width:27px}#seatSet #chooseSeat{min-width:125px}#seatSet #reverse{padding:0 4px}#reverse svg{display:none}
+ .modes button{font-size:9.5px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ .seated #seatSet{position:static}
+ .seated footer{gap:6px}
+ .modes button{padding:0 9px;flex-direction:row;gap:4px}
+ #seatSet .step{width:30px}
+ #chairMap{padding:10px 16px}
+ #chairMap .dhead{margin-bottom:5px}
+ #plan{gap:4px;padding:6px 12px}
+ #plan button{min-height:34px;flex-direction:row;padding:3px 0}
+ #plan .legend{padding-top:0}
+ #plan .dinette{padding:2px}
+}
+@media(max-height:560px) and (max-width:610px) and (orientation:landscape){
+ .modes button{font-size:11px;padding:0 6px}
+}
+@media(max-width:670px){
+ .seated .hint{width:100%;text-align:center;font-size:10px}
+ .seated #seatHint{display:none}
+ .seated .hint:after{content:"Потяните для осмотра · Нажмите на место для выбора"}
+ #seatSet #chooseSeat svg,#seatSet .step svg{display:block}
+ #seatSet #chooseSeat svg{width:12px}
+ .spot{width:23px;height:23px}
+}
+@media(max-height:560px) and (orientation:landscape) and (max-width:670px){
+ .seated .modes{width:calc(100vw - 24px);max-width:534px}
+ .seated .modes button{height:36px}
+ .seated footer{bottom:8px}
+}
+@media(max-width:510px) and (orientation:landscape){
+ .modes svg{display:none}
+}
+#clearView{display:none}
+.seated #clearView{display:flex}
+.seated.clean header,.seated.clean footer,.seated.clean .tools>*:not(#clearView),.seated.clean::before{display:none}
+.seated.clean .tools{top:auto;bottom:calc(16px + env(safe-area-inset-bottom));right:16px;transform:none;opacity:.38}
+.seated.clean .tools:hover,.seated.clean .tools:focus-within{opacity:.94}
+#clearView .slash{display:none}#clearView[aria-pressed=true] .slash{display:block}
+@media(max-height:400px) and (orientation:landscape){
+ .seated .tools{top:46%;right:6px}
+ .seated .tools button{min-height:28px;width:30px}
+ .seated .tools button svg{width:16px;height:16px}
+}

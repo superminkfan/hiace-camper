@@ -1,0 +1,25 @@
+<div id="zenith" hidden><span id="overPoint"></span></div>
+<div id="bedsOnModel" hidden role="group" aria-label="Лечь на выбранное спальное место"></div>
+<button id="clearance" hidden aria-haspopup="dialog" aria-controls="sleepPlan" title="Открыть расчёт и настроить подушку">
+<span class="top">Над лицом по модели<svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18M8 4v6M16 14v6"/></svg></span>
+<span id="heightNumbers"></span><span id="gapNote"></span></button>
+<div id="fitting" hidden>
+ <div id="fitArea"></div>
+ <svg id="footGuide" role="img" aria-label="Расстояния от подошв до края постели"></svg>
+ <section id="fitPanel" aria-label="Рост и запас в ногах">
+  <div class="dhead"><h2>Люди <span id="fitCount"></span></h2><button id="fitAll">Убрать всех</button></div>
+  <div class="colnames"><span>Место</span><span>Рост, см</span><span>В ногах</span></div>
+  <div id="guests"></div>
+  <label for="insetValue" id="headInset">От края до макушки <output id="insetLabel"></output></label>
+  <input id="insetValue" type="range" min="0" max="25" step="1" value="8">
+  <p id="fitNote" aria-live="polite"></p>
+ </section>
+ <div id="fitControls">
+  <div class="options" role="group" aria-label="Ракурс и положение на постели">
+   <button id="fitSide" aria-pressed="true">Сбоку</button>
+   <button id="fitPlan" aria-pressed="false">Сверху</button>
+   <button id="fitFlip"><span id="fitEnd"></span><svg viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg></button>
+   <button id="fitDone">Готово</button>
+  </div>
+ </div>
+</div>

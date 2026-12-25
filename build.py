@@ -4,6 +4,7 @@ import base64
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 
 ROOT = Path(__file__).resolve().parent
@@ -51,9 +52,44 @@ for number_in_gallery, item in enumerate(index, 1):
         raise SystemExit(f"Нет файла {photo.name}. Для черновика без фото запустите python3 build.py {number} --public")
     raw = photo.read_bytes()
     images.append([item["title"], item["source"], "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")])
+
+
 def read(name):
     return (source / name).read_text(encoding="utf-8")
-page = read("index.html")
+
+
+# Вставки разворачиваются на месте, в том числе внутри замыкания climate9.
+# У выпусков до 015 оба входных файла уже содержат весь код.
+INCLUDE = re.compile(
+    r"/\* @include (controls/(?:tech/)?[a-z0-9-]+\.js|styles/[a-z0-9-]+\.css) \*/"
+    r"|<!-- @include (markup/[a-z0-9-]+\.html) -->"
+)
+
+
+def assemble(name):
+    seen = set()
+    result = []
+    for lineno, line in enumerate(read(name).splitlines(keepends=True), 1):
+        if "@include" not in line:
+            result.append(line)
+            continue
+        match = INCLUDE.fullmatch(line.strip())
+        if not match:
+            raise SystemExit(f"{name}:{lineno} — неверная директива @include")
+        path = match[1] or match[2]
+        if path in seen:
+            raise SystemExit(f"{name}:{lineno} — повторная вставка {path}")
+        seen.add(path)
+        if not (source / path).is_file():
+            raise SystemExit(f"{name}:{lineno} — нет файла {path}")
+        part = read(path)
+        if "@include" in part:
+            raise SystemExit(f"{path} — вложенные вставки не поддерживаются")
+        result.append(part if part.endswith("\n") else part + "\n")
+    return "".join(result)
+
+
+page = assemble("index.html")
 for module in ("powertrain", "suspension", "chassis"):
     marker = f"/*{module.upper()}*/"
     if marker in page:
@@ -63,7 +99,7 @@ for token, value in {
     "THREE": (ROOT / "vendor/three-0.160.0.min.js").read_text(encoding="utf-8"),
     "GALLERY": read("gallery.js").replace("/*PHOTOS*/", json.dumps(images, ensure_ascii=False)),
     "MODEL": read("model.js"),
-    "CONTROLS": read("controls.js")
+    "CONTROLS": assemble("controls.js")
 }.items():
     assert page.count("/*" + token + "*/") == 1
     page = page.replace("/*" + token + "*/", value)

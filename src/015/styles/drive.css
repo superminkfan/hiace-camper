@@ -1,0 +1,75 @@
+/* Разделы технической сцены и единая панель скорости */
+#tabs10{display:flex;padding:4px;gap:2px;background:#102234ed;border-radius:26px;border:1px solid var(--edge9)}
+#tech9 #tabs10 button{gap:0;color:#bdd2e2}
+#tech9 #tabs10 button[aria-pressed=true]{background:#c9eee8;color:#112d36}
+#tabs10 span{white-space:pre}
+#tech9:not(.drive10) .driveOnly,#tech9.drive10 :is(#climatePanel10,#about9,.sheet9,#hint9){display:none}
+#dash10{position:absolute;bottom:calc(var(--gap9) + 60px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(510px,96%);border:1px solid #91b9d050;background:#112437f7;box-shadow:0 6px 26px #020d1626;border-radius:18px;padding:7px 17px 11px;font-variant-numeric:tabular-nums;pointer-events:auto}
+#read10,#status10{display:flex;align-items:center;gap:16px}
+#dash10 strong{font-size:21px;font-weight:600;white-space:nowrap;letter-spacing:-.03em}
+#dash10 small,#status10{font-size:12px;color:#bed3e4;letter-spacing:0;font-weight:500}
+#dash10 #gear10{font-size:16px;letter-spacing:.03em;padding:4px 9px;border-radius:8px;color:#7fe6ce;background:#164742}
+#dash10 #pause10{background:#daf5ee;color:#183541;margin-left:auto}
+#speed10{display:block;width:100%;margin:1px 0 4px;accent-color:#82ead1;height:23px;touch-action:pan-y}
+#event10,#cycle10{color:#8eefdb;font-size:12px;line-height:1.35}
+#status10{justify-content:space-between;gap:4px}
+#front10{color:#80c8ff;margin-left:auto}#rear10{color:#ffbd75;margin-left:10px}
+#drivePanel10{font-size:13px;line-height:1.38;color:#e3edf6}
+#drivePanel10 :is(#load10,details p){margin:9px 0;color:#bcd1df}
+#drivePanel10 :is(#tempo10,#alpha10){margin-bottom:10px;accent-color:#81e7d3}
+#drivePanel10 .pair9{margin-bottom:3px}
+#drivePanel10 :is(details,summary){font-size:12px;cursor:pointer;color:#a6d9fc}
+#drivePanel10 #cycle10{margin-top:8px}
+#tech9.drive10 #marks9 button[aria-pressed=true]{color:#102637;background:#c9eee8}
+@media(max-width:1100px){.top9>div:first-of-type{display:none}}
+@media(max-width:850px),(max-height:530px){
+ .top9>div:first-of-type{display:none}
+ #tech9.drive10 .dock9{left:50%;right:auto;transform:translateX(-50%)}
+ #tech9.drive10 #expand9{padding:0 10px}
+ #tech9.drive10 #expand9 svg{display:none}
+}
+@media(max-width:554px){
+ #tabs10 span{display:none}
+ #tech9 #tabs10 button{min-height:32px;font-size:12px;padding:0 9px}
+ #tech9 #expand9 svg{display:none}
+ #tech9 #expand9{font-size:11px;padding:0 7px}
+ #dash10{padding:5px 10px 8px;bottom:calc(62px + env(safe-area-inset-bottom))}
+ #read10{gap:8px}
+ #dash10 strong{font-size:17px}
+ #dash10 #gear10{font-size:13px;padding:3px 6px}
+ #dash10 small,#status10{font-size:10px}
+ #dash10 #event10{font-size:10px}
+ #dash10 #pause10{width:32px;min-height:32px}
+ #rear10{margin-left:3px}
+ #tech9.drive10 .dock9 button{padding:0 7px}
+}
+@media(max-height:530px) and (min-width:555px){
+ #dash10{width:49%;left:var(--gap9);bottom:var(--gap9);transform:none;padding:4px 10px 7px}
+ #dash10 strong{font-size:16px}
+ #dash10 #gear10{font-size:13px;padding:3px 5px}
+ #dash10 #pause10{width:28px;min-height:28px}
+ #dash10 #event10{min-width:0;overflow-wrap:anywhere}
+ #dash10 #rear10{margin-left:3px}
+ #dash10 #event10{font-size:10px}
+ #dash10 small,#status10{font-size:10px}
+ #read10{gap:6px}
+ #tech9.drive10 .dock9{left:auto;right:var(--gap9);transform:none;bottom:var(--gap9)}
+ #tech9.drive10 .dock9 button{padding:0 6px}
+}
+@media(max-height:530px) and (min-width:555px) and (max-width:640px){
+ #dash10 #event10{display:none}
+ #tech9.drive10 .dock9 button{font-size:10px;padding:0 5px}
+}
+@media(max-width:355px){#dash10 #event10{font-size:9px;min-width:0;overflow-wrap:anywhere}#dash10 strong{font-size:15px}}
+#branch10{margin:7px 0}
+#tech9 #branch10 button{min-height:34px;padding:0 10px;font-size:12px;border:1px solid var(--edge9)}
+#tech9 #toFront10[aria-pressed=true]{background:#80c8ff}
+#tech9 #toRear10[aria-pressed=true]{background:#ffbd75}
+#drivePanel10 #load10{font-variant-numeric:tabular-nums}
+#event10{max-width:132px}
+@media(max-width:554px),(max-height:530px){#event10{min-width:0;line-height:1.12;max-height:34px;overflow-wrap:anywhere}}
+/* Сохраняем поле зрения при сравнении двух видов под креслом. */
+#tech9.compare10 #dash10{display:block;visibility:hidden;pointer-events:none}
+#tech9.compare10 .hint9{display:none}
+#tech9.compare10 .sheet9{bottom:calc(65px + env(safe-area-inset-bottom))}
+@media(max-height:530px) and (min-width:555px){#tech9.compare10 .sheet9{bottom:var(--gap9)}}

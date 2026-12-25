@@ -1,0 +1,17 @@
+  <div class="row9"><h3><svg viewBox="0 0 24 24"><path d="M2 8h10a3 3 0 1 0-3-3M4 12h15a3 3 0 1 0-3-3M2 16h11a3 3 0 1 1-3 3"/></svg>Климат</h3><div><button id="about9" class="ic9" aria-label="Как устроен климат" title="Как устроен климат"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v-.2"/></svg></button><button class="ic9" aria-label="Свернуть настройки" id="close9">✕</button></div></div>
+  <div id="climatePanel10">
+  <hr>
+  <button class="layer9 heat11" id="hot9" style="--tone:var(--fire)"><svg viewBox="0 0 24 24"><path d="M5 20C-2 14 12 11 5 4M12 20C5 14 19 11 12 4M19 20C12 14 26 11 19 4"/></svg>Задняя печка</button>
+  <button class="layer9 heat11" id="front11" style="--tone:var(--fire)"><svg viewBox="0 0 24 24"><path d="M3 12 1 5q11-5 22 0l-2 7M7 21c-4-5 4-6 0-12m5 12c-4-5 4-6 0-12m5 12c-4-5 4-6 0-12"/></svg>Передняя печка</button>
+  <button class="layer9" id="cold9" style="--tone:var(--ice)"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l4-1-1-4m10 12-1-4 4-1M4 13l4 1-1 4M17 6l-1 4 4 1"/></svg><span>Кондиционер<small>Холодный воздух</small></span></button>
+  <button class="layer9" id="engine9" style="--tone:var(--water)"><svg viewBox="0 0 24 24"><path d="M4 6h16v13H4zM2 9v7m20-7v7M8 9v7m4-7v7m4-7v7M7 3h4"/></svg><span>Охлаждение мотора<small>Радиаторы и патрубки</small></span></button>
+  <label class="check9"><input type="checkbox" id="extra9">Доп. радиатор (вариант)</label>
+  <hr>
+  <div class="caption9">Отображение</div>
+  <div class="pair9"><label class="check9"><input type="checkbox" id="pipes9" checked>Трубки</label><label class="check9"><input type="checkbox" id="labels9" checked>Подписи</label></div>
+  <label class="row9" for="alpha9">Прозрачность салона <output id="alphaValue9">75%</output></label>
+  <input type="range" min="35" max="100" step="5" value="75" id="alpha9">
+  <div class="row9"><label class="check9"><input type="checkbox" id="flow9" checked>Потоки воздуха</label><output id="speedValue9">1×</output></div>
+  <input id="speed9" type="range" aria-label="Скорость анимации" min=".25" max="2" step=".25" value="1">
+  <button id="play9"></button>
+  </div>

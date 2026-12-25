@@ -1,0 +1,161 @@
+/* Сравнение мест. В узком окне панель занимает нижнюю часть экрана. */
+#sleepSet #people{background:#e2eeea;color:#204e48;gap:6px}
+#sleepSet #people:hover{background:#cedeD9}
+#people span{font-size:11px;font-weight:650}
+@media(max-width:670px){
+ #sleepSet #people span,#sleepSet .suffix{display:none}
+ #sleepSet button{padding:0 6px}
+}
+@media(max-width:378px){#sleepSet button{padding:0 4px;font-size:10px}}
+body.fitting{--pw:306px;--margin:clamp(16px,2.9vw,54px);--toolbar:82px;--pt:clamp(90px,15vh,143px)}
+.fitting header{left:var(--margin);right:var(--margin)}
+.fitting footer,.fitting #clearance,.fitting #bedsOnModel,.fitting.planning .tools{display:none}
+.fitting .tools{right:var(--margin);top:50%}
+.fitting.planning #scene{cursor:default}
+#fitPanel{position:absolute;top:50%;left:var(--margin);transform:translateY(-46%);width:var(--pw);border-radius:24px;padding:20px;
+ background:#fffefaed;box-shadow:0 8px 36px #172f3010,0 1px 3px #16252908;border:1px solid #fff;backdrop-filter:blur(16px);
+ overflow:auto;overscroll-behavior:contain;max-height:calc(100dvh - var(--pt) - 48px);font-size:13px;font-variant-numeric:tabular-nums}
+#fitPanel h2{display:flex;align-items:center;font-size:20px;font-weight:630;line-height:1.15;letter-spacing:-.03em;gap:8px}
+#fitPanel .dhead{margin:0 0 13px}
+#fitCount{color:#52716c;background:#e8efea;border-radius:20px;padding:4px 8px;font-size:12px;letter-spacing:0;font-weight:560}
+#fitPanel button{min-height:31px;border-radius:16px;background:#eef0eb;font-size:12px;padding:0 10px;font-weight:540}
+#fitPanel button:hover{background:#dde7e0}
+#fitPanel .colnames,.guest{display:grid;grid-template-columns:1fr 54px 74px;gap:9px;align-items:center}
+#fitPanel .colnames{font-size:11px;color:#4d6563;white-space:nowrap;line-height:1.15}
+#fitPanel .colnames span:nth-child(2){text-align:center}
+#fitPanel .colnames span:last-child{text-align:right}
+.guest{border-bottom:1px solid #dfe4df;padding:11px 0 6px;row-gap:2px}
+.guest label{display:flex;gap:9px;white-space:nowrap;line-height:1.1;align-items:center;cursor:pointer;font-size:12px;font-weight:560;letter-spacing:-.012em}
+.guest .switch{position:relative;display:grid;place-items:center;min-width:28px;height:28px;background:var(--person);color:white;border-radius:50%;font-weight:620;font-size:13px}
+.guest input[type=checkbox]{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;inset:0}
+.guest .switch:has(:focus-visible){outline:2px solid #d87b35;outline-offset:3px}
+.guest .switch:after{content:"";position:absolute;right:0;bottom:2px;width:7px;height:4px;border-bottom:2px solid #fff;border-left:2px solid #fff;transform:rotate(-48deg);filter:drop-shadow(0 0 1px #0006);border-radius:1px;pointer-events:none}
+.guest .switch:before{content:"";position:absolute;background:var(--person);width:14px;height:14px;border:1.6px solid white;right:-5px;bottom:-4px;border-radius:50%}
+.guest.off .switch:before{content:"+";font-size:13px;font-weight:600;line-height:12px;text-align:center;background:#506761;color:white}
+.guest.off .switch{background:#e9ebe7;color:#62726f}
+.guest.off .switch:after{display:none}
+.guest.off label{color:#63726e}
+.guest input[type=number]{display:block;min-width:0;width:100%;border:1px solid #d0dad4;font:inherit;font-weight:550;font-size:14px;color:#243b38;border-radius:9px;background:#fff;padding:6px 2px;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.guest input::-webkit-inner-spin-button,.guest input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.guest input[type=number]:focus{outline:2px solid var(--person)}
+.guest output{text-align:right;font-size:16px;font-weight:620;color:#225850;letter-spacing:-.025em;white-space:nowrap;line-height:1}
+.guest.off output{font-size:12px;font-weight:480;color:#667570}
+.guest output.over,#fitNote.over{color:#a0391c}
+.guest input[type=range]{grid-column:1/-1;margin:0;accent-color:var(--person);height:22px}
+.guest.off input[type=range]{accent-color:#adb6af}
+#headInset{display:flex;justify-content:space-between;font-size:12px;gap:12px;margin:14px 0 2px;align-items:center}
+#headInset output{font-weight:620}
+#fitNote{font-size:11.5px;line-height:1.35;color:#536460;margin-top:8px}
+#fitControls{position:absolute;left:calc(var(--pw) + 2 * var(--margin));right:var(--margin);bottom:calc(4.5vh + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+#fitControls .options{position:static;gap:4px;box-shadow:0 3px 20px #1f2c2d12}
+#fitControls button{font-size:13px;padding:0 14px;min-height:40px}
+#fitControls #fitDone{background:var(--ink);color:#fff}
+#fitControls #fitFlip svg{width:16px;display:block}
+#fitArea{position:absolute;inset:var(--pt) calc(var(--margin) + 50px) calc(var(--toolbar) + 3vh) calc(var(--pw) + var(--margin) + 12px);pointer-events:none}
+.planning #fitArea{right:var(--margin)}
+#footGuide{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;stroke:none;font-variant-numeric:tabular-nums;overflow:hidden}
+#footGuide text{text-anchor:middle;letter-spacing:-.015em;font-family:inherit}
+#fitControls button:focus-visible,#fitPanel button:focus-visible{outline-offset:1px}
+@media(min-width:761px) and (max-width:1070px){
+ body.fitting{--pw:268px;--margin:16px;--pt:90px}
+ #fitPanel{padding:14px}
+ #fitPanel .colnames,.guest{grid-template-columns:1fr 46px 62px;gap:5px}
+ .guest output{font-size:14px}
+ #fitControls button{font-size:12px;padding:0 9px}
+}
+@media(min-width:761px) and (max-height:720px),(orientation:landscape) and (max-width:760px){
+ body.fitting{--pt:76px;--toolbar:63px}
+ .fitting header{top:14px}
+ .fitting h1{font-size:25px}
+ .fitting .meta{margin-top:5px}
+ #fitPanel{top:var(--pt);bottom:auto;transform:none;max-height:calc(100dvh - 12px - var(--pt));padding:12px 16px}
+ .guest{padding:6px 0 4px;row-gap:0}
+ #fitControls{bottom:14px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ body.fitting{--pt:78px;--margin:14px;--bottom:calc(383px + env(safe-area-inset-bottom))}
+ .fitting header{top:18px}
+ .fitting h1{font-size:23px}
+ .fitting .tools{top:calc((100dvh - var(--bottom) + var(--pt)) / 2);right:5px;bottom:auto;transform:translateY(-50%);flex-direction:column;padding:1px}
+ .fitting .tools hr{display:none}
+ .fitting .tools button{min-height:32px;width:33px}
+ .fitting .tools svg{width:16px}
+ #fitArea{inset:var(--pt) 37px var(--bottom) 4px}
+ .planning #fitArea{right:4px}
+ #fitPanel{top:auto;bottom:calc(9px + env(safe-area-inset-bottom));transform:none;left:9px;right:9px;width:auto;padding:12px 14px;max-height:305px;border-radius:19px}
+ #fitControls{left:0;right:0;bottom:calc(321px + env(safe-area-inset-bottom))}
+ #fitControls .options{gap:1px;padding:3px}
+ #fitControls button{font-size:12px;min-height:37px;padding:0 9px}
+ #fitPanel .dhead{margin:0 0 5px}
+ #fitPanel h2{font-size:17px}
+ #fitPanel .colnames{grid-template-columns:1fr 44px 62px;gap:6px;margin:6px 0 2px}
+ #fitPanel .guest label{font-size:11.5px}
+ #fitPanel .guest{grid-template-columns:108px minmax(0,1fr) 44px 62px;gap:6px;padding:3px 0}
+ .guest input[type=range]{grid-row:1;grid-column:2}
+ .guest output{font-size:14px}
+ .guest .switch{min-width:23px;height:23px;font-size:12px}
+ .guest input[type=number]{font-size:16px;padding:4px 0}
+ #headInset{margin:8px 0 0}
+ #insetValue{margin:0}
+ #fitNote{font-size:11px;line-height:1.18;margin-top:4px}
+ #fitControls .options{max-width:calc(100vw - 6px)}
+}
+@media(max-width:380px){
+ #fitControls button{font-size:11px;padding:0 6px}
+ #fitControls #fitFlip svg{display:none}
+ #fitPanel{padding:10px}
+ #fitPanel .guest{grid-template-columns:94px minmax(0,1fr) 40px 53px;gap:5px}
+ #fitPanel .colnames{font-size:10px;grid-template-columns:1fr 40px 53px;gap:5px}
+ #fitPanel .guest label{font-size:10.4px;gap:7px}
+ .guest output{font-size:12px}
+}
+@media(orientation:portrait) and (max-height:681px){
+ body.fitting{--bottom:calc(313px + env(safe-area-inset-bottom));--pt:62px}
+ .fitting header{top:10px}
+ #fitPanel{max-height:253px;padding:5px 9px}
+ #fitPanel .guest{padding:1px 0}
+ #fitControls{bottom:calc(266px + env(safe-area-inset-bottom))}
+ #fitControls button{min-height:31px}
+ #fitPanel .colnames{margin:2px 0}
+ .guest input[type=number]{padding:2px 0}
+ .guest .switch{min-width:21px;height:21px}
+ #headInset{margin-top:4px}
+ #fitNote{font-size:10px;margin-top:1px}
+ #fitPanel .dhead button{min-height:26px}
+ #fitPanel .dhead{margin-bottom:1px}
+ .fitting .tools button{min-height:27px}
+}
+@media(orientation:landscape) and (max-height:560px),(orientation:landscape) and (max-width:760px){
+ body.fitting{--pt:62px;--toolbar:46px;--pw:clamp(219px,36vw,266px);--margin:9px}
+ .fitting header{top:8px}
+ .fitting .meta{display:none}
+ .fitting .tools{flex-direction:column;right:4px;bottom:auto;top:50%;transform:translateY(-50%)}
+ .fitting .tools button{min-height:28px;width:30px}
+ #fitControls button{font-size:11px;padding:0 6px;min-height:32px}
+ #fitControls{bottom:6px;left:calc(var(--pw) + 10px);right:0}
+ #fitControls .options{gap:0}
+ #fitControls #fitFlip svg{display:none}
+ #fitPanel{top:54px;bottom:auto;max-height:calc(100dvh - 60px);padding:6px 10px;border-radius:16px}
+ #fitPanel .dhead{margin-bottom:2px}
+ #fitPanel h2{font-size:16px}
+ #fitPanel .colnames,#fitPanel .guest{font-size:10px;grid-template-columns:1fr 47px 52px;gap:1px}
+ #fitPanel .guest{padding:2px 0}
+ #fitPanel .guest label{font-size:10px;gap:7px}
+ .guest input[type=range]{height:17px}
+ .guest input[type=number]{padding:2px 0;font-size:13px}
+ #headInset{margin-top:4px}
+ #insetValue{margin-top:0}
+ #fitNote{font-size:10.5px;line-height:1.16;margin-top:2px}
+ .guest output{font-size:13px}
+ .guest .switch{min-width:23px;height:23px}
+ #fitArea{right:38px;left:calc(var(--pw) + 12px)}
+}
+@media(orientation:landscape) and (max-height:360px){
+ .guest input[type=range]{display:none}
+ #fitPanel button{font-size:11px;padding:0 7px}
+ #fitPanel .colnames,#fitPanel .guest{grid-template-columns:1fr 42px 49px}
+ .guest .switch{min-width:21px;height:21px}
+ #fitControls button{font-size:10.5px}
+ #fitPanel h2{font-size:14px}
+ #fitPanel .guest label{font-size:9.8px}
+}

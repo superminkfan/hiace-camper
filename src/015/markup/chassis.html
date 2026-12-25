@@ -1,0 +1,33 @@
+  <div id="chassis13" class="only13">
+   <hr>
+   <div id="gauges13">
+    <div><span id="tagA13"></span><strong id="readA13"></strong></div>
+    <div><span id="tagB13"></span><strong id="readB13"></strong></div>
+    <div><span id="tagC13"></span><strong id="readC13"></strong></div>
+   </div>
+   <div class="steerOnly13">
+    <button class="layer9" style="--tone:#64e3c6" id="assist13" aria-pressed="true">Гидроусилитель</button>
+    <div id="presets13"><button id="left13">Влево</button><button id="straight13">Прямо</button><button id="right13">Вправо</button></div>
+   </div>
+   <div class="brakeOnly13">
+    <button class="layer9" style="--tone:#64e3c6" id="abs13" aria-pressed="false">Срабатывание ABS</button>
+    <div id="state13"></div>
+   </div>
+   <hr>
+   <label class="row9" for="alpha13">Прозрачность кузова <output id="opacity13"></output></label>
+   <input type="range" min="35" max="100" step="5" value="90" id="alpha13">
+   <div class="pair9"><label class="check9"><input type="checkbox" id="labels13" checked>Подписи</label><label class="check9"><input type="checkbox" id="tires13" checked>Колёса</label></div>
+   <details><summary>Как читать схему</summary>
+    <div class="steerOnly13">
+     <p>Потяните шкалу руля. Направление указано по ходу движения. На шкалах колёс показаны величины углов. Кнопки «Влево» и «Вправо» задают крайние положения.</p>
+     <p>Оранжевый цвет показывает передачу вращения, голубой — тяги. Включите ГУР для осмотра насоса и трубок. Стенд задаёт угол, поэтому отключение ГУР не меняет положение колёс. Усилие на руле не вычисляется.</p>
+     <p>«След» показывает дуги движения передних и задних колёс при текущем положении руля. Радиус относится к середине задней оси. Это геометрическая оценка без проскальзывания.</p>
+    </div>
+    <div class="brakeOnly13">
+     <p>Шкала задаёт нажатие педали. Красная и синяя линии ведут к передним и задним механизмам. Числа отражают условную долю давления относительно максимума стенда. Жёлтые тросы ручника действуют только на задние колодки.</p>
+     <p>Включите срабатывание ABS и запустите показ. Стенд изображает риск блокировки левого переднего колеса при сильном нажатии. Изменение давления замедлено, порог выбран для демонстрации.</p>
+     <p>В разрезах ход деталей и зазоры увеличены. Диск и барабан вращаются условно. Тормозной путь и замедление машины не рассчитываются.</p>
+    </div>
+    <p>Схема по аналогу Hiace H100 4WD KZH138V. Комплектация кемпера, размеры деталей, места крепления и маршруты магистралей требуют сверки.</p>
+   </details>
+  </div>

@@ -1,0 +1,40 @@
+<footer>
+<div id="campSet" class="options" hidden role="group" aria-label="Стойки и вылет маркизы">
+  <span class="minor">Опоры</span><button id="bodyPosts" aria-pressed="true">На кузов</button><button id="groundPosts" aria-pressed="false">На землю</button>
+  <span class="divider"></span><label><input id="extension" type="range" min="1.2" max="2.5" step=".05" value="2.5" aria-label="Вылет маркизы в метрах"><output id="distance" for="extension">2,50 м</output></label>
+</div>
+<div id="sleepSet" class="options" hidden role="group" aria-label="Спальные места">
+  <button id="loft" aria-pressed="true">Верхний<span class="suffix">ярус</span></button><button id="bottomBed" aria-pressed="false">Нижний</button><button id="bothBeds" aria-pressed="false">Оба яруса</button>
+  <span class="divider"></span><button id="rearView" aria-pressed="false">Изнутри</button><button id="people" aria-controls="fitting" title="Разложить оба яруса и задать рост людей"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-1a7 7 0 0 1 14 0v1M16 4a3.5 3.5 0 0 1 0 7m2 2q4 1 4 7"/></svg>Люди<span id="peopleN"></span></button><button id="lieDown"><svg viewBox="0 0 24 24"><path d="M2 5v15m0-4h20v4M2 12h8V9h8q4 0 4 4v3"/><circle cx="6" cy="8" r="2"/></svg>Лечь</button>
+</div>
+<div id="restSet" class="options" hidden role="group" aria-label="Обзор лёжа">
+ <button id="leaveBed" title="Вернуться к разрезу">Встать</button>
+ <span class="divider"></span><button id="prevBed" class="step" aria-label="Предыдущее спальное место"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+ <button id="pickBerth" aria-haspopup="dialog" aria-controls="sleepPlan" title="Выбрать место и настроить подушку"><span id="lieN"></span><span id="bedName"></span><svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></svg></button>
+ <button id="nextBed" class="step" aria-label="Следующее спальное место"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+ <span class="divider"></span><button id="lookUp" title="Посмотреть вертикально вверх">Вверх</button>
+ <button id="swapEnds" title="Поменять изголовье" aria-label="Поменять изголовье"><svg viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></svg><span>Сменить край</span></button>
+</div>
+<div id="kitchenSet" class="options" hidden role="group" aria-label="Ракурс кухни">
+  <button id="hatchView" aria-pressed="true">Сзади</button><button id="sinkView" aria-pressed="false">Мойка</button><button id="cabinView" aria-pressed="false">Из салона</button>
+  <span class="divider"></span><button id="table" aria-pressed="true">Столик</button>
+</div>
+<div id="seatSet" class="options" hidden role="group" aria-label="Выбор места">
+<button id="prevSeat" class="step" title="Предыдущее место" aria-label="Предыдущее место"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+<button id="chooseSeat" aria-haspopup="dialog" aria-controls="chairMap" title="Выбрать место на схеме"><span id="seatN"></span><span id="seatName" aria-live="polite"></span><svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></svg></button>
+<button id="nextSeat" class="step" title="Следующее место" aria-label="Следующее место"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+<span class="divider"></span><button id="reverse" title="Повернуть голову на 180°"><svg viewBox="0 0 24 24"><path d="M4 13c-5-7 16-10 16 0q0 6-9 5M14 14l-4 4 4 4"/></svg>Обернуться</button>
+</div>
+<nav class="modes" aria-label="Варианты осмотра">
+<button id="outside" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 17H2v-6l3-5c.5-1 1-1 2-1h12q3 0 3 3v9h-2M8 17h8M3 11h18M9 5v6M15 5v6"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>Снаружи</button>
+<button id="camp" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m2 11 3-6h14l3 6M4 12v7m16-7v7M2 11q2.5 4 5 0 2.5 4 5 0 2.5 4 5 0 2.5 4 5 0M9 5l-2 6m5-6v6m3-6 2 6"/></svg>Стоянка</button>
+<button id="lounge" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M5 18v2m14-2v2M12 5v8"/><path d="M6 14v-2a2 2 0 1 0-4 0v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 1 0-4 0v2Z"/></svg>Салон</button>
+<button id="sleep" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 18V6m18 12v-6a3 3 0 0 0-3-3h-7v6M3 15h18M3 9h5a3 3 0 0 1 3 3v3"/></svg>Ночлег</button>
+<button id="galley" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 13h16v6H4zM2 13h20M6 13V6a3 3 0 0 1 6 0v1M6 9h3M8 19v2m8-2v2"/></svg>Кухня</button>
+<button id="seats" aria-pressed="false" title="Сесть на место водителя или пассажира"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="5" height="4" rx="1.5"/><path d="M7 8H5a2 2 0 0 0-2 2l2 7a3 3 0 0 0 3 2h11a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2h-8l-2-5q-.5-1-2-1M8 19v3m10-3v3"/></svg>Места</button>
+<button id="walk"><svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 22 4-6 2-8-4 2-2 4m6-6 4 5 4 1m-9 0 4 3 2 5"/></svg>Прогулка</button>
+<button id="draft"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM7 3v4m5-4v3m5-3v4M3 16h9v5m4-10h5"/></svg>Чертежи</button>
+<button id="climate" title="Внутреннее устройство · Климат (9)" aria-label="Внутреннее устройство" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Внутреннее устройство</span></button>
+</nav>
+<div class="hint"><span id="restHint">Потяните для осмотра · Нажмите на зазор для настройки</span><span id="seatHint">Потяните, чтобы оглядеться · Нажмите на название места для выбора</span><span id="loungeHint">Нажмите на номер, чтобы сесть</span><span class="desktop">Потяните для поворота<span class="dot">·</span>Приближайте колёсиком</span><span class="mobile">Поворот одним пальцем · Масштаб двумя</span></div>
+</footer>
